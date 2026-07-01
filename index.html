@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สรุปวินิจฉัยแยกโรค — PMC Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface2: #f1f0ec;
+    --border: #e2e0d8;
+    --border-strong: #c8c5bb;
+    --text: #1a1a18;
+    --text-muted: #6b6960;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --accent-text: #1d4ed8;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-text: #991b1b;
+    --warning-bg: #fffbeb;
+    --warning-text: #92400e;
+    --warning-border: #fcd34d;
+    --success-bg: #f0fdf4;
+    --success-text: #166534;
+    --amber-bg: #fffbeb;
+    --amber-text: #92400e;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --surface: #242422;
+      --surface2: #2e2d2a;
+      --border: #3a3935;
+      --border-strong: #4a4945;
+      --text: #f0ede8;
+      --text-muted: #9e9b94;
+      --accent: #60a5fa;
+      --accent-bg: #172554;
+      --accent-text: #93c5fd;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --danger-text: #fca5a5;
+      --warning-bg: #292012;
+      --warning-text: #fde68a;
+      --warning-border: #92400e;
+      --success-bg: #052e16;
+      --success-text: #86efac;
+      --amber-bg: #292012;
+      --amber-text: #fde68a;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-title { font-size: 16px; font-weight: 600; color: var(--text); }
+  .site-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    background: var(--surface2);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .tab:hover:not(.active) { color: var(--text); background: var(--surface); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .sub-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 1.75rem 0 0.75rem;
+  }
+  .hint-box {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--warning-text);
+    line-height: 1.6;
+  }
+  .red-flag {
+    background: var(--danger-bg);
+    border-left: 3px solid var(--danger);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.75rem 1rem;
+    margin: 1.5rem 0;
+    font-size: 13px;
+    color: var(--danger-text);
+    line-height: 1.7;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 0.75rem 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.125rem;
+  }
+  .disease-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
+    color: var(--text);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .badge-red { background: var(--danger-bg); color: var(--danger-text); }
+  .badge-blue { background: var(--accent-bg); color: var(--accent-text); }
+  .badge-green { background: var(--success-bg); color: var(--success-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .detail {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .detail strong { color: var(--text); font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin: 0.75rem 0; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface2);
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 9px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  td strong { font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .section-title { font-size: 18px; }
+    .tabs { gap: 4px; padding: 4px; }
+    .tab { padding: 7px 12px; font-size: 13px; }
+    td, th { padding: 7px 10px; }
+    .card { padding: 0.875rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="site-title">📚 PMC — สรุปวินิจฉัยแยกโรค</div>
+      <div class="site-sub">Chest Pain · Back Pain · Joint Pain · Dizziness</div>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);">อ่านสอบ 2569</div>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="tabs">
+    <button class="tab active" onclick="show('chest',this)">🫀 Chest Pain</button>
+    <button class="tab" onclick="show('back',this)">🦴 Back Pain</button>
+    <button class="tab" onclick="show('joint',this)">🦵 Joint Pain</button>
+    <button class="tab" onclick="show('dizzy',this)">🌀 Dizziness</button>
+  </div>
+
+  <!-- ===================== CHEST PAIN ===================== -->
+  <div id="chest" class="panel active">
+    <div class="section-title">🫀 อาการเจ็บหน้าอก (Chest Pain)</div>
+    <div class="section-desc">สาเหตุแบ่งเป็น Cardiac และ Non-cardiac — ต้องประเมิน ABC ก่อนเสมอ</div>
+
+    <div class="hint-box">
+      💡 <strong>จำหลักการ:</strong> ถ้าสงสัย ACS ต้องทำ ECG ภายใน 10 นาที | ไม่ควรให้ผู้ป่วยเดินทางไปเอง | Acute coronary syndrome = Unstable angina + NSTEMI + STEMI
+    </div>
+
+    <div class="sub-title">การซักประวัติ — OLDCARTS for Chest Pain</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ประเด็น</th><th>ลักษณะ → โรคที่นึกถึง</th></tr>
+        <tr><td><strong>Onset</strong></td><td>เฉียบพลันทันที → Aortic dissection, Pulmonary embolism (PE) <br>ค่อยเป็นค่อยไป / เป็นๆ หายๆ → Angina</td></tr>
+        <tr><td><strong>Location</strong></td><td>ชี้จุดได้ชัดเจน → Costochondritis / กล้ามเนื้อ<br>กลางอก ชี้ไม่ได้ → Cardiac<br>ข้างเดียว → Pneumothorax (PTX), PE</td></tr>
+        <tr><td><strong>Duration</strong></td><td>&lt;30 นาที เป็นๆ หายๆ เวลาออกแรง → Stable angina<br>&gt;10–20 นาที เป็นๆ หายๆ → Unstable angina / NSTEMI<br>&gt;30 นาที ต่อเนื่อง → STEMI</td></tr>
+        <tr><td><strong>Character</strong></td><td>แน่น บีบ หนัก กดทับ → Angina<br>เหมือนถูกฉีกขาด → Aortic dissection<br>แสบร้อน → GERD<br>Pleuritic (เจ็บมากเวลาหายใจเข้า) → PTX, PE, Pleuritis, Pneumonia</td></tr>
+        <tr><td><strong>Aggravating</strong></td><td>ออกแรง / เครียด → CAD<br>ขยับตัว / กด → Musculoskeletal<br>หลังอาหาร / เอนนอน → GERD, PUD</td></tr>
+        <tr><td><strong>Relieving</strong></td><td>นั่งโน้มตัวไปหน้า → Pericarditis<br>ยา Antacid → GERD<br>NTG (Nitroglycerin) → Coronary artery disease</td></tr>
+        <tr><td><strong>Radiation</strong></td><td>ร้าวแขนซ้ายใน / ข้อศอก / กราม → กล้ามเนื้อหัวใจขาดเลือด<br>ร้าวทะลุกลางหลัง → Aortic dissection</td></tr>
+        <tr><td><strong>Associated Sx</strong></td><td>เหงื่อแตก คลื่นไส้ อาเจียน ตัวเย็น → AMI<br>เหนื่อยหอบ นอนราบไม่ได้ ไอ → Pleural effusion<br>ไอเป็นเลือด เจ็บมากเวลาหายใจ → PE<br>ไข้ ไอ มีเสมหะ → Pneumonia<br>เป็นลมหมดสติ → Aortic dissection, AMI</td></tr>
+        <tr><td><strong>Risk Factors</strong></td><td>CAD: อายุ (ชาย ≥40, หญิง ≥55), HT, DM, Dyslipidemia, บุหรี่, พันธุกรรม<br>PE: นอนนาน หลังผ่าตัด ยาคุม, DVT</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">วินิจฉัยแยกโรคที่พบบ่อย</div>
+    <div class="grid2">
+      <div class="card">
+        <span class="badge badge-red">Cardiac — ฉุกเฉิน</span>
+        <div class="disease-name">Acute Coronary Syndrome (ACS)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> แน่นใต้ sternum ร้าวกราม/แขนซ้าย เหงื่อแตก คลื่นไส้<br>
+          <strong>Duration:</strong> UA/NSTEMI &gt;10–20 นาที / STEMI &gt;30 นาที<br>
+          <strong>ตรวจ:</strong> ECG (STEMI: ST↑ ≥2 leads / NSTEMI: ST↓, T inversion)<br>
+          <strong>Lab:</strong> hs-cTnI, hs-cTnT (Cardiac enzyme)<br>
+          <strong>รักษา:</strong> ส่งต่อด่วน ห้ามไปเอง
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Cardiac — ฉุกเฉิน</span>
+        <div class="disease-name">Aortic Dissection</div>
+        <div class="detail">
+          <strong>ใคร:</strong> ชายสูงอายุ มีความดันสูง (ชาย:หญิง = 3:1 อายุ 60–80 ปี)<br>
+          <strong>อาการ:</strong> เจ็บฉับพลันรุนแรง เหมือนถูกฉีก ร้าวทะลุกลางหลัง เป็นลม<br>
+          <strong>ตรวจ:</strong> BP แขน 2 ข้างต่างกัน &gt;20 mmHg, ชีพจรแขนขาไม่เท่ากัน<br>
+          อาจพบ Horner's syndrome, เสียงแหบ, Pericardial friction rub<br>
+          <strong>Imaging:</strong> TEE, MRI, Helical CT
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Cardiac</span>
+        <div class="disease-name">Pericarditis (เยื่อหุ้มหัวใจอักเสบ)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> เจ็บแบบ sharp/stabbing กลางหน้าอก ร้าวระหว่างสะบัก<br>
+          สัมพันธ์กับการหายใจ ปวดมากเมื่อนอนลง ดีขึ้นเมื่อนั่งโน้มตัวหน้า<br>
+          <strong>ตรวจ:</strong> Pericardial friction rub, JVP ↑, ขาบวม<br>
+          <strong>Lab/Imaging:</strong> ECG, CXR, Echo, ANA, ESR ↑
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Pulmonary — ฉุกเฉิน</span>
+        <div class="disease-name">Pulmonary Embolism (PE)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> Pleuritic pain ฉับพลัน หายใจลำบาก ไอเป็นเลือด ขาบวมข้างเดียว<br>
+          <strong>ปัจจัยเสี่ยง:</strong> ไม่เคลื่อนไหวนาน หลังผ่าตัด ยาคุมกำเนิด<br>
+          <strong>ตรวจ:</strong> RR↑, HR↑, Pleural friction rub, Unilateral edema<br>
+          <strong>Lab:</strong> D-dimer, ABG / <strong>Imaging:</strong> CT angiography, V/Q scan
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Pulmonary — ฉุกเฉิน</span>
+        <div class="disease-name">Pneumothorax (PTX)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> เจ็บข้างเดียวฉับพลัน หอบเหนื่อย<br>
+          <strong>ตรวจ:</strong> เสียงหายใจข้างที่เป็นค่อยหรือไม่ได้ยิน (decreased/absent breath sound)<br>
+          <strong>CXR:</strong> ไม่เห็นเนื้อปอด (loss of lung marking)
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">Pulmonary</span>
+        <div class="disease-name">Pneumonia</div>
+        <div class="detail">
+          <strong>อาการ:</strong> ไข้ ไอมีเสมหะ หอบเหนื่อย เจ็บแบบ Pleuritic pain<br>
+          <strong>ตรวจ:</strong> Crepitation ที่ชายปอด<br>
+          <strong>CXR:</strong> Infiltration<br>
+          <strong>Lab:</strong> WBC ↑
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">GI</span>
+        <div class="disease-name">GERD (กรดไหลย้อน)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> แสบร้อนกลาง/ลิ้นปี่ เรอเปรี้ยว มากขึ้นเมื่อเอนนอนหลังอาหาร<br>
+          โดยเฉพาะหลังอาหารมัน/แอลกอฮอล์<br>
+          <strong>ดีขึ้น:</strong> ลุกขึ้นนั่ง / กินยา Antacid<br>
+          <strong>ตรวจ:</strong> Endoscopy / Upper GI scan
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-green">Musculoskeletal</span>
+        <div class="disease-name">Costochondritis / Herpes Zoster</div>
+        <div class="detail">
+          <strong>Costochondritis:</strong> เจ็บชี้จุดได้ชัดที่ T2-T4 กดเจ็บบริเวณที่เป็น มากขึ้นเมื่อขยับ<br>
+          ใช้การตรวจร่างกายในการวินิจฉัย<br><br>
+          <strong>Herpes Zoster:</strong> แสบร้อนตามแนวเส้นประสาท ระยะแรกไม่มีตุ่ม<br>
+          เมื่อมีตุ่มขึ้นวินิจฉัยง่ายขึ้น
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">ตารางสรุปวินิจฉัยแยกโรค</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>โรค</th><th>ประวัติสำคัญ</th><th>ตรวจร่างกาย</th><th>Lab/Imaging</th></tr>
+        <tr><td><strong>Angina</strong></td><td>ออกแรง/เครียด &lt;30 นาที พักแล้วดีขึ้น</td><td>มักปกติ อาจ S3, S4</td><td>ECG, hs-cTnI, Lipid, Exercise stress test</td></tr>
+        <tr><td><strong>ACS (STEMI/NSTEMI)</strong></td><td>แน่นร้าวกราม/แขน &gt;30 นาที เหงื่อ คลื่นไส้</td><td>ซีด เหงื่อ อาจ Crepitation</td><td>ECG (ST↑/↓), hs-cTnI, Coronary angiogram</td></tr>
+        <tr><td><strong>Aortic Dissection</strong></td><td>เจ็บฉีกขาด ร้าวหลัง เป็นลม ชาย สูงอายุ HT</td><td>BP แขน 2 ข้าง ต่างกัน &gt;20 mmHg, ชีพจรหาย</td><td>TEE, MRI, Helical CT</td></tr>
+        <tr><td><strong>Pericarditis</strong></td><td>Sharp pain ร้าวสะบัก สัมพันธ์หายใจ มากเมื่อนอน</td><td>Pericardial friction rub, JVP ↑</td><td>ECG, Echo, ESR ↑, ANA</td></tr>
+        <tr><td><strong>PE</strong></td><td>Pleuritic pain ฉับพลัน ขาบวม ปัจจัยเสี่ยง</td><td>RR↑ HR↑ Pleural friction rub, บวมข้างเดียว</td><td>D-dimer, CT angiography</td></tr>
+        <tr><td><strong>PTX</strong></td><td>เจ็บข้างเดียวฉับพลัน หอบ (Trauma หรือ Spontaneous)</td><td>BS ค่อย/ไม่ได้ยินข้างที่เป็น</td><td>CXR: ไม่เห็นเนื้อปอด</td></tr>
+        <tr><td><strong>Pneumonia</strong></td><td>ไข้ ไอ เสมหะ</td><td>Crepitation ชายปอด</td><td>CXR Infiltration, WBC ↑</td></tr>
+        <tr><td><strong>GERD</strong></td><td>แสบร้อน เรอเปรี้ยว หลังอาหาร/เอนนอน</td><td>ดีขึ้นเมื่อ Antacid</td><td>Endoscopy</td></tr>
+        <tr><td><strong>Costochondritis</strong></td><td>เจ็บมากขึ้นเมื่อกด/ขยับ</td><td>Tenderness จุดชัดเจน T2-T4</td><td>ใช้การตรวจร่างกาย</td></tr>
+      </table>
+    </div>
+
+    <div class="red-flag">
+      🚨 <strong>ส่งต่อด่วนทันที</strong> ถ้ามีอาการข้อใดข้อหนึ่ง:<br>
+      ช็อก · หายใจหอบ · เจ็บหน้าอกรุนแรง · ไข้หนาวสั่น + เจ็บขณะหายใจ ·
+      ปอดเคาะทึบหรือฟังปอดเสียงหายใจค่อย · แน่นหน้าอก + เหงื่อ + ร้าวขากรรไกร/แขน นาน 3–5 นาที
+    </div>
+  </div>
+
+  <!-- ===================== BACK PAIN ===================== -->
+  <div id="back" class="panel">
+    <div class="section-title">🦴 อาการปวดหลัง (Back Pain)</div>
+    <div class="section-desc">พบบ่อยอันดับ 2 รองจากการติดเชื้อทางเดินหายใจส่วนบน</div>
+
+    <div class="hint-box">
+      💡 แบ่งตามเวลา: <strong>Acute</strong> &lt;6 สัปดาห์ / <strong>Subacute</strong> 6 สัปดาห์–3 เดือน / <strong>Chronic</strong> &gt;3 เดือน<br>
+      แยก <strong>Mechanical</strong> (สัมพันธ์กับท่าทาง พักแล้วดีขึ้น) vs <strong>Non-mechanical</strong> (ปวดตลอดเวลาแม้พัก มีไข้ น้ำหนักลด)
+    </div>
+
+    <div class="sub-title">สาเหตุ 5 กลุ่ม</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>กลุ่มสาเหตุ</th><th>โรคตัวอย่าง</th><th>ลักษณะเด่น</th></tr>
+        <tr><td><strong>Spondylogenic</strong></td><td>Muscle strain, HNP, Spondylosis, Spinal stenosis, Spondylolisthesis</td><td>สัมพันธ์กับท่าทาง/การใช้งาน</td></tr>
+        <tr><td><strong>Neurogenic</strong></td><td>Radiculopathy, Spinal stenosis</td><td>ปวดร้าวลงขา ชา อ่อนแรง</td></tr>
+        <tr><td><strong>Viscerogenic</strong></td><td>Pyelonephritis, Renal stone, Pancreatitis, Cholecystitis</td><td>ปวดร้าวจากอวัยวะภายใน, Colicky pain, ปวดแม้พัก</td></tr>
+        <tr><td><strong>Vasculogenic</strong></td><td>Abdominal aortic aneurysm (AAA)</td><td>ปวดหลัง + คลำได้ก้อนหน้าท้อง</td></tr>
+        <tr><td><strong>Psychogenic</strong></td><td>ปวดหลังเรื้อรัง + ความผิดปกติทางจิตใจ</td><td>วินิจฉัยหลังตัด Organic ออกแล้ว</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">การซักประวัติ OLDCARTS สำหรับปวดหลัง</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>OLDCARTS</th><th>ลักษณะ → นึกถึง</th></tr>
+        <tr><td><strong>Onset</strong></td><td>เฉียบพลัน → Muscle strain / เรื้อรัง → Spondylosis, Spondylolisthesis</td></tr>
+        <tr><td><strong>Duration/Frequency</strong></td><td>ปวดมากเวลาทำงาน → Muscle strain, Spondylosis / ปวดตลอดเวลา → Infection, Tumor</td></tr>
+        <tr><td><strong>Character</strong></td><td>แปล๊บๆ → Muscle strain, Disc herniation / ตื้อๆ แน่นๆ (dull-aching) → Spinal stenosis</td></tr>
+        <tr><td><strong>Alleviating/Aggravating</strong></td><td>Muscle strain: มากขึ้นเวลาก้มตัว / Spondylosis: มากขึ้นเวลาแหงนคอ / Spinal stenosis: มากขึ้นยืน/เดินนาน ดีขึ้นเมื่อนั่ง / HNP: มากขึ้นเมื่อไอ จาม นั่ง</td></tr>
+        <tr><td><strong>Radiation</strong></td><td>ร้าวลงขา → Spinal stenosis, HNP with radiculopathy</td></tr>
+        <tr><td><strong>Severity</strong></td><td>รุนแรงมาก → Acute muscle strain, Spinal infection, Tumor / ค่อยๆ ลดลง → กระดูกหัก</td></tr>
+        <tr><td><strong>Neurological Sx</strong></td><td>ชา อ่อนแรงขา → Spinal stenosis, HNP / กลั้นปัสสาวะไม่ได้ → Cauda equina syndrome (ฉุกเฉิน!)</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">โรคที่พบบ่อย</div>
+    <div class="grid2">
+      <div class="card">
+        <span class="badge badge-blue">พบบ่อยที่สุด</span>
+        <div class="disease-name">Acute Muscle Strain</div>
+        <div class="detail">
+          <strong>สาเหตุ:</strong> ยกของผิดท่า กระทบกระแทก<br>
+          <strong>อาการ:</strong> ปวดหลัง ไม่ร้าวลงขา<br>
+          <strong>ตรวจ:</strong> Tenderness กล้ามเนื้อ, Loss of lumbar lordosis, SLRT negative, ระบบประสาทปกติ<br>
+          <strong>รักษา:</strong> Paracetamol / Ibuprofen, ประคบอุ่น, บริหารกล้ามเนื้อ, หลีกเลี่ยงพักเกิน 1-2 วัน
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber">ชาย 25-40 ปี</span>
+        <div class="disease-name">Herniated Nucleus Pulposus (HNP)</div>
+        <div class="detail">
+          <strong>ตำแหน่ง:</strong> L4-5, L5-S1 (บ่อยสุด), L3-4<br>
+          <strong>อาการ:</strong> ปวดร้าวลงขาข้างใดข้างหนึ่ง เสียวแปล๊บ ชา อ่อนแรง มากขึ้นเมื่อไอ จาม นั่ง<br>
+          <strong>ตรวจ:</strong> Antalgic gait, SLRT positive<br>
+          Hyporeflexia: knee jerk (L4), ankle jerk (S1)<br>
+          <strong>Imaging:</strong> MRI
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber">อายุ &gt;40-50 ปี</span>
+        <div class="disease-name">Spinal Stenosis (ช่องกระดูกสันหลังตีบแคบ)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> ปวดเอว/สะโพก/บั้นท้าย ร้าวลงขา<br>
+          มากขึ้นเวลายืน/เดิน/แอ่นหลัง ดีขึ้นเมื่อโน้มตัวหน้า/นั่งพัก<br>
+          Neurogenic claudication: น่องชา เดินไกลไม่ได้ นั่งพักแล้วเดินได้ต่อ<br>
+          <strong>ตรวจ:</strong> SLRT negative (แตกต่างจาก HNP), Hyporeflexia<br>
+          <strong>Imaging:</strong> CT, MRI
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">วัยกลางคน/สูงอายุ</span>
+        <div class="disease-name">Spondylosis (กระดูกสันหลังเสื่อม)</div>
+        <div class="detail">
+          <strong>อาการ:</strong> ปวดคอ/เอว ไม่สัมพันธ์ท่าทาง พักแล้วไม่ดีขึ้น<br>
+          ปวดมากขึ้นเมื่อเริ่มลุกจากนั่ง/นอน เดินพักหนึ่งดีขึ้น แต่ยืนนานปวดอีก<br>
+          <strong>X-ray:</strong> Narrowing disc space, Osteophyte, Loss of lumbar lordosis
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">ระวัง!</span>
+        <div class="disease-name">Spondylolisthesis</div>
+        <div class="detail">
+          <strong>อาการ:</strong> ปวดเอวร้าวสะโพก/ขา ชาขา/เท้า อ่อนแรง<br>
+          <strong>รุนแรง:</strong> กลั้นปัสสาวะ/อุจจาระไม่ได้ (Cauda equina → ผ่าตัดด่วน!)<br>
+          <strong>ตรวจ:</strong> Stepping deformity, Hyperlordosis, Paravertebral spasm
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Viscerogenic</span>
+        <div class="disease-name">ปวดหลัง + ไข้ + ปัสสาวะขุ่น</div>
+        <div class="detail">
+          <strong>นึกถึง:</strong> Pyelonephritis, Ureteric stone<br>
+          <strong>Pyelonephritis:</strong> ไข้สูง &gt;39°C หนาวสั่น คลื่นไส้ CVA tenderness (kidney punch positive)<br>
+          <strong>Lab:</strong> CBC, UA (WBC ↑) / Ultrasound<br>
+          <strong>รักษา:</strong> Norfloxacin 400 mg bid 3-5 วัน, ดื่มน้ำ &gt;2 ลิตร/วัน
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">การตรวจพิเศษสำคัญ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>การตรวจ</th><th>วิธีและผล</th><th>นึกถึง</th></tr>
+        <tr><td><strong>SLRT (Straight leg raising test)</strong></td><td>นอนหงาย ยกขาขึ้น (ปกติ 90° ไม่ปวดร้าว) — Positive = ปวดร้าวลงขา</td><td>HNP</td></tr>
+        <tr><td><strong>Schober's test</strong></td><td>วัดระยะ PSIS +10 cm ก้มลงสุด ปกติ &gt;5 cm — ถ้า &lt;4 cm</td><td>Ankylosing spondylitis</td></tr>
+        <tr><td><strong>Trendelenburg gait</strong></td><td>เดินเอียงด้านหนึ่ง กล้ามเนื้อ hip abduction อ่อนแรง</td><td>L5 radiculopathy, Hip pathology</td></tr>
+        <tr><td><strong>Steppage gait</strong></td><td>ยกขาสูงผิดปกติ เดิน → Foot drop</td><td>L5 root lesion, Peroneal nerve palsy</td></tr>
+      </table>
+    </div>
+
+    <div class="red-flag">
+      🚨 <strong>Red Flags — ต้องตรวจภาพรังสีและพิจารณาส่งต่อ:</strong><br>
+      อายุ &lt;20 หรือ &gt;55 ปี · ปวดขณะพัก · ปวดที่ Thoracic spine · น้ำหนักลด/ซีด/อ่อนเพลีย ·
+      ประวัติมะเร็ง · Neurological deficit · กลั้นปัสสาวะ/อุจจาระไม่ได้ (Cauda equina = ฉุกเฉิน!) ·
+      ESR &gt;20 mm/hr · Major trauma · ไข้ เหงื่อออกกลางคืน
+    </div>
+  </div>
+
+  <!-- ===================== JOINT PAIN ===================== -->
+  <div id="joint" class="panel">
+    <div class="section-title">🦵 อาการปวดข้อ (Joint Pain)</div>
+    <div class="section-desc">วินิจฉัยแยกโรคด้วยการซักประวัติและตรวจร่างกายเป็นหลัก</div>
+
+    <div class="hint-box">
+      💡 แยกก่อนเสมอ: <strong>Arthritis</strong> (ปวด + อักเสบ: บวม แดง ร้อน morning stiffness) vs <strong>Arthralgia</strong> (ปวดอย่างเดียว ไม่มีอักเสบ) และ พยาธิสภาพ <strong>ในข้อ</strong> vs <strong>นอกข้อ</strong>
+    </div>
+
+    <div class="sub-title">การจำแนกประเภทปวดข้อ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>จำแนกตาม</th><th>ประเภท</th><th>โรคที่พบ</th></tr>
+        <tr><td><strong>จำนวนข้อ</strong></td><td>Monoarthritis (1 ข้อ)</td><td>Gout, Pseudogout, Septic arthritis, Hemarthrosis, Trauma</td></tr>
+        <tr><td></td><td>Oligoarthritis (2-4 ข้อ)</td><td>Spondyloarthropathy, Psoriatic arthritis, Reactive arthritis</td></tr>
+        <tr><td></td><td>Polyarthritis (≥5 ข้อ)</td><td>RA, Gonococcal arthritis, Viral arthritis, SLE</td></tr>
+        <tr><td><strong>ความสมมาตร</strong></td><td>สมมาตร (Symmetric)</td><td>RA, SLE, Viral arthritis</td></tr>
+        <tr><td></td><td>ไม่สมมาตร (Asymmetric)</td><td>Gout, Psoriatic arthritis</td></tr>
+        <tr><td><strong>รูปแบบการดำเนิน</strong></td><td>Migratory (ย้ายข้อ ข้อแรกหาย)</td><td>Acute rheumatic fever, Gonococcal arthritis</td></tr>
+        <tr><td></td><td>Additive (เพิ่มข้อ)</td><td>Rheumatoid arthritis</td></tr>
+        <tr><td><strong>ระยะเวลา</strong></td><td>Acute (&lt;6 สัปดาห์)</td><td>Viral arthritis, Bacterial arthritis</td></tr>
+        <tr><td></td><td>Chronic (&gt;6 สัปดาห์)</td><td>RA, SLE, OA, Fungal arthritis, TB arthritis</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">อายุ/เพศ ช่วยแยกโรค</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ลักษณะผู้ป่วย</th><th>โรคที่นึกถึง</th></tr>
+        <tr><td>ชายวัยกลางคน หรือหญิงหลังหมดประจำเดือน</td><td>Gout</td></tr>
+        <tr><td>ชายหนุ่ม</td><td>Ankylosing spondylitis, Psoriatic arthritis, Reiter's syndrome</td></tr>
+        <tr><td>หญิงอายุน้อย</td><td>SLE, RA (Autoimmune disease)</td></tr>
+        <tr><td>ผู้สูงอายุ</td><td>Osteoarthritis (OA), RA</td></tr>
+        <tr><td>เพศชาย &gt; หญิง</td><td>Ankylosing spondylitis, Psoriatic arthritis, Reiter's syndrome</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">สิ่งกระตุ้นการกำเริบ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>โรค</th><th>สิ่งกระตุ้น/ประวัติสำคัญ</th></tr>
+        <tr><td><strong>Gout</strong></td><td>ดื่มแอลกอฮอล์ / กินเครื่องใน อาหารทะเล ยอดผัก หน่อไม้ฝรั่ง / ภาวะขาดน้ำ / ยา Furosemide ทำให้ Uric acid สูง</td></tr>
+        <tr><td><strong>Pseudogout</strong></td><td>อุบัติเหตุ ความเครียดของร่างกาย การเจ็บป่วย หลังผ่าตัด</td></tr>
+        <tr><td><strong>Septic arthritis</strong></td><td>ติดเชื้อในกระแสเลือด มีบาดแผล แผลถูกแทง การฉีดหรือเจาะข้อ</td></tr>
+        <tr><td><strong>Acute rheumatic fever</strong></td><td>เจ็บคอ คอแดง 1-2 สัปดาห์ก่อนหน้า (Group A Streptococcal pharyngitis)</td></tr>
+        <tr><td><strong>Reactive/Reiter's arthritis</strong></td><td>ท้องเสียจากการติดเชื้อ หรือติดเชื้อทางเดินปัสสาวะ</td></tr>
+        <tr><td><strong>Gonococcal arthritis</strong></td><td>พฤติกรรมเสี่ยงทาง sexual / ช่วงมีประจำเดือน / ตั้งครรภ์</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">เกณฑ์วินิจฉัยที่สำคัญ</div>
+    <div class="grid2">
+      <div class="card">
+        <span class="badge badge-amber">เกาต์</span>
+        <div class="disease-name">เกณฑ์วินิจฉัย Gout (Rome Criteria)</div>
+        <div class="detail">
+          ต้องมี <strong>2 ใน 3 ข้อ:</strong><br>
+          1. ข้อบวมเจ็บฉับพลัน หายภายใน 2 สัปดาห์<br>
+          2. Uric acid &gt;7 mg/dL (ชาย) / &gt;6 mg/dL (หญิง)<br>
+          3. พบก้อน Tophi<br><br>
+          <strong>Gold standard:</strong> พบผลึก Monosodium urate (Needle-shaped, Negative birefringent) ใน น้ำไขข้อ<br><br>
+          <strong>ตำแหน่งที่บ่อยสุด:</strong> 1st Metatarsophalangeal (MTP) joint (โคนนิ้วหัวแม่เท้า)<br><br>
+          <strong>รักษา:</strong> Colchicine / NSAIDs (ดีเองใน 2-3 วัน)
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">รูมาตอยด์ RA</span>
+        <div class="disease-name">เกณฑ์วินิจฉัย RA (ACR 1987)</div>
+        <div class="detail">
+          ต้องมี <strong>≥4 ใน 7 ข้อ</strong> (ข้อ 1-4 ต้องมีอย่างน้อย 1 ข้อ <strong>นาน ≥6 สัปดาห์</strong>):<br>
+          1. Morning stiffness &gt;1 ชั่วโมง<br>
+          2. ข้ออักเสบ ≥3 ตำแหน่ง (PIP, MCP, ข้อมือ, ศอก, เข่า, เท้า)<br>
+          3. ข้อที่มืออักเสบ (PIP/MCP/ข้อมือ)<br>
+          4. อักเสบสมมาตร<br>
+          5. Rheumatoid nodule<br>
+          6. RF positive<br>
+          7. X-ray: erosion / juxta-articular osteopenia
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">RA ใหม่</span>
+        <div class="disease-name">เกณฑ์วินิจฉัย RA (ACR/EULAR 2010)</div>
+        <div class="detail">
+          ต้องมี: Synovitis ≥1 ข้อ + ไม่ได้เกิดจากโรคอื่น + <strong>คะแนน ≥6</strong><br><br>
+          • จำนวนและขนาดข้อ (0-5): ข้อใหญ่ 1 = 0 / ข้อเล็ก 1-3 = 2 / ข้อเล็ก 4-10 = 3 / &gt;10 ข้อ = 5<br>
+          • Serology (0-3): RF/ACPA ลบ = 0 / บวกต่ำ = 2 / บวกสูง = 3<br>
+          • Duration (0-1): &lt;6 wk = 0 / ≥6 wk = 1<br>
+          • Acute phase reactants (0-1): CRP/ESR ผิดปกติ = 1<br><br>
+          <strong>เหมาะสำหรับ:</strong> RA ระยะแรก (ความไวสูงกว่า ACR 1987)
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">ระวัง</span>
+        <div class="disease-name">Septic Arthritis</div>
+        <div class="detail">
+          <strong>อาการ:</strong> ข้ออักเสบเฉียบพลัน มักข้อเดียว ไข้ บวม แดง ร้อนมาก<br>
+          <strong>สาเหตุ:</strong> S. aureus (พบบ่อย), Gonococcus (หนุ่ม/สาว)<br>
+          <strong>ตรวจ:</strong> เจาะน้ำไขข้อ → Gram stain, Culture, WBC &gt;50,000<br>
+          <strong>รักษา:</strong> ยาปฏิชีวนะ + เจาะระบายน้ำข้อ (ฉุกเฉิน!)
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">การตรวจร่างกายข้อ — หลัก Inspection, Palpation, ROM</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>การตรวจ</th><th>ผลที่ได้</th><th>บ่งชี้</th></tr>
+        <tr><td>Active ROM เจ็บ + Passive ROM เจ็บ</td><td>เจ็บทั้ง 2 แบบ</td><td>พยาธิสภาพ <strong>ในข้อ</strong> (Intraarticular)</td></tr>
+        <tr><td>Active ROM เจ็บ + Passive ROM ไม่เจ็บ</td><td>เจ็บเฉพาะเมื่อออกแรงเอง</td><td>พยาธิสภาพ <strong>นอกข้อ</strong> (เช่น Tendinitis)</td></tr>
+        <tr><td>กดเจ็บทุกจุดรอบข้อ</td><td>Diffuse tenderness</td><td>อักเสบภายในข้อ</td></tr>
+        <tr><td>กดเจ็บเฉพาะจุด</td><td>Localized tenderness</td><td>อักเสบเนื้อเยื่อรอบข้อ (Periarticular)</td></tr>
+        <tr><td>ข้อบวมหยุ่นๆ (Doughy) + Fine crepitus</td><td>ข้อบวมนุ่ม</td><td>น้ำไขข้อ หรือ Synovial thickening → OA</td></tr>
+        <tr><td>ใช้หลังมือสัมผัสข้อ อุ่น/ร้อน</td><td>ข้อร้อน</td><td>มีการอักเสบ</td></tr>
+        <tr><td>Morning stiffness &gt;1 ชั่วโมง</td><td>ข้อฝืดตึงตอนเช้า</td><td>อักเสบทุกชนิด แต่ถ้า &gt;1 ชม. มักเป็น RA</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">Lab ที่ส่งตรวจ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Lab</th><th>ข้อบ่งชี้</th><th>ข้อสังเกต</th></tr>
+        <tr><td><strong>Uric acid</strong></td><td>สงสัย Gout</td><td>Uric acid ปกติไม่ตัด Gout ออก (วัดขณะ attack อาจปกติ)</td></tr>
+        <tr><td><strong>RF (Rheumatoid factor)</strong></td><td>สงสัย RA</td><td>Sensitivity 71%, Specificity 83%</td></tr>
+        <tr><td><strong>ACPA (Anti-CCP)</strong></td><td>สงสัย RA</td><td>Specificity 95% (สูงกว่า RF) อยู่ในเกณฑ์วินิจฉัย RA</td></tr>
+        <tr><td><strong>ANA</strong></td><td>สงสัย SLE, CTD</td><td>Specificity ต่ำ — ขึ้นสูงได้ในคนปกติ ไม่แยก RA จาก SLE ได้</td></tr>
+        <tr><td><strong>ESR, CRP</strong></td><td>ประเมินการอักเสบ</td><td>ไม่จำเพาะต่อโรค ใช้ติดตาม</td></tr>
+        <tr><td><strong>CBC</strong></td><td>สงสัย Septic arthritis (WBC↑), SLE (WBC↓, Plt↓)</td><td>—</td></tr>
+        <tr><td><strong>Synovial fluid analysis</strong></td><td>แยก Septic/Crystal/Inflammatory arthritis</td><td>Gold standard สำหรับ Gout และ Septic arthritis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== DIZZINESS ===================== -->
+  <div id="dizzy" class="panel">
+    <div class="section-title">🌀 อาการเวียนศีรษะ (Dizziness / Vertigo)</div>
+    <div class="section-desc">พบบ่อยในเวชปฏิบัติปฐมภูมิ — ต้องแยกประเภทก่อนวินิจฉัย</div>
+
+    <div class="hint-box">
+      💡 <strong>แยก 4 ประเภท:</strong> Vertigo (หมุน) / Disequilibrium (เสียการทรงตัว) / Presyncope (หน้ามืด จะเป็นลม) / Lightheadedness (มึนงง อธิบายไม่ชัด)
+    </div>
+
+    <div class="sub-title">ตารางแยก 4 ประเภท</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ประเภท</th><th>ลักษณะ</th><th>สาเหตุที่พบบ่อย</th></tr>
+        <tr><td><strong>Vertigo</strong></td><td>รู้สึกตัวเองหรือสิ่งแวดล้อมหมุน พื้นเอียง ถูกผลัก</td><td>BPPV, Meniere's, Vestibular neuritis, Cerebellar stroke</td></tr>
+        <tr><td><strong>Disequilibrium</strong></td><td>เสียการทรงตัว เดินเซ โอนเอนจะล้ม ไม่มีหมุน</td><td>Parkinson's, Cerebellar ataxia, Polyneuropathy</td></tr>
+        <tr><td><strong>Presyncope</strong></td><td>หน้ามืด วูบ ตาพร่า เหงื่อออก ใจสั่น จะเป็นลม</td><td>Orthostatic hypotension, Arrhythmia, Dehydration</td></tr>
+        <tr><td><strong>Lightheadedness</strong></td><td>มึนงง เบลอ วิงเวียนทั่วๆ อธิบายไม่ชัด</td><td>Anxiety, Depression, Metabolic</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">Peripheral vs Central Vertigo — ความแตกต่างสำคัญ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ลักษณะ</th><th>Peripheral Vertigo</th><th>Central Vertigo</th></tr>
+        <tr><td><strong>Onset</strong></td><td>เฉียบพลันทันที</td><td>ค่อยเป็นค่อยไป</td></tr>
+        <tr><td><strong>Duration</strong></td><td>เป็นๆ หายๆ วินาที-ชั่วโมง</td><td>นานหลายชั่วโมง-วัน</td></tr>
+        <tr><td><strong>Severity</strong></td><td>รุนแรงมาก (แต่หายได้)</td><td>ไม่รุนแรงมาก อาการอื่นเด่นกว่า</td></tr>
+        <tr><td><strong>Pattern</strong></td><td>สัมพันธ์กับการเคลื่อนไหวศีรษะ</td><td>คงที่หรือแย่ลงเรื่อยๆ ไม่สัมพันธ์ท่าทาง</td></tr>
+        <tr><td><strong>Hearing</strong></td><td>อาจมีหูอื้อ / การได้ยินลดลง</td><td>ปกติ</td></tr>
+        <tr><td><strong>Nystagmus</strong></td><td>แนวนอนหรือ Rotatory เท่านั้น / หยุดได้เมื่อเพ่ง</td><td>แนวตั้ง หรือหลายแนว / ยังมีแม้เพ่ง</td></tr>
+        <tr><td><strong>CNS symptoms</strong></td><td>ไม่มี</td><td>พูดไม่ชัด กลืนลำบาก เห็นภาพซ้อน อ่อนแรง เดินเซ</td></tr>
+        <tr><td><strong>โรคที่พบ</strong></td><td>BPPV, Meniere's, Vestibular neuritis, Labyrinthitis</td><td>Cerebellar stroke/tumor, Brainstem lesion</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">ระยะเวลาบ่งโรค</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ระยะเวลา Vertigo แต่ละครั้ง</th><th>โรคที่นึกถึง</th></tr>
+        <tr><td>วินาที (&lt;1 นาที)</td><td>BPPV</td></tr>
+        <tr><td>นาที → ชั่วโมง</td><td>Meniere's disease</td></tr>
+        <tr><td>หลายชั่วโมง → วัน</td><td>Vestibular neuritis, Labyrinthitis</td></tr>
+        <tr><td>ระยะเวลาไม่แน่นอน / เรื้อรัง</td><td>Post-traumatic vertigo, Acoustic neuroma</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">วินิจฉัยแยกโรคที่พบบ่อย</div>
+    <div class="grid2">
+      <div class="card">
+        <span class="badge badge-blue">Peripheral — พบบ่อยสุด</span>
+        <div class="disease-name">BPPV (นิ่วในหูชั้นใน)</div>
+        <div class="detail">
+          <strong>สาเหตุ:</strong> ผลึกหินปูน (otolith) หลุดเข้า semicircular canal<br>
+          <strong>อาการ:</strong> เวียนหมุนฉับพลัน &lt;1 นาที เมื่อเปลี่ยนท่า (พลิกตัว เงยหน้า)<br>
+          ไม่มีการสูญเสียการได้ยิน<br>
+          <strong>วินิจฉัย:</strong> Dix-Hallpike test → Positive (เกิด Nystagmus + Vertigo)<br>
+          <strong>รักษา:</strong> Epley maneuver (ไม่ใช้ยา!), หลีกเลี่ยงหันศีรษะเร็ว<br>
+          <strong>ยา:</strong> Dimenhydrinate บรรเทาอาการ
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">Peripheral</span>
+        <div class="disease-name">Meniere's Disease</div>
+        <div class="detail">
+          <strong>สาเหตุ:</strong> Endolymph เพิ่มขึ้นในหูชั้นใน<br>
+          <strong>อาการ 3 อย่าง (Triad):</strong><br>
+          1. Vertigo (นาที-ชม.)<br>
+          2. หูอื้อ / เสียงดังในหู<br>
+          3. หูไม่ได้ยิน (โดยเฉพาะ Low frequency)<br>
+          <strong>ตรวจ:</strong> Fine rotatory nystagmus<br>
+          <strong>Audiometry:</strong> Low frequency hearing loss<br>
+          <strong>รักษา:</strong> ลดเกลือ งดคาเฟอีน/แอลกอฮอล์, Betahistine, ยาขับปัสสาวะ
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">Peripheral</span>
+        <div class="disease-name">Vestibular Neuritis</div>
+        <div class="detail">
+          <strong>สาเหตุ:</strong> อักเสบของ Vestibular nerve (มักจากไวรัส)<br>
+          <strong>อาการ:</strong> Vertigo รุนแรงมาก เป็นชม./วัน<br>
+          ไม่สัมพันธ์กับท่าทาง เดินเซ คลื่นไส้ อาเจียน<br>
+          <strong>ไม่มี:</strong> การสูญเสียการได้ยิน, Tinnitus<br>
+          อาจมีประวัติ URI นำมาก่อน 1-2 สัปดาห์<br>
+          <strong>ตรวจ:</strong> Romberg test positive, Nystagmus<br>
+          <strong>รักษา:</strong> ยาบรรเทาอาการ + Steroid
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber">Peripheral</span>
+        <div class="disease-name">Labyrinthitis</div>
+        <div class="detail">
+          <strong>สาเหตุ:</strong> ติดเชื้อไวรัส/แบคทีเรียในหูชั้นใน<br>
+          <strong>คล้าย Vestibular neuritis แต่ต่างที่:</strong> มีการสูญเสียการได้ยินร่วมด้วย<br>
+          <strong>แบคทีเรีย:</strong> มีหนองในหู แก้วหูทะลุ รุนแรงกว่า → ยาปฏิชีวนะ<br>
+          <strong>ไวรัส:</strong> หายเองใน 1-3 สัปดาห์<br>
+          <strong>รักษา:</strong> ยาบรรเทาอาการ ± ยาปฏิชีวนะ (ถ้าแบคทีเรีย)
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-red">Central — ฉุกเฉิน</span>
+        <div class="disease-name">Central Vertigo (Stroke/Tumor)</div>
+        <div class="detail">
+          <strong>สัญญาณอันตราย (HINTS):</strong><br>
+          • พูดไม่ชัด กลืนลำบาก<br>
+          • เห็นภาพซ้อน มองเห็นผิดปกติ<br>
+          • แขนขาอ่อนแรงครึ่งซีก<br>
+          • เดินเซ ทรงตัวไม่ได้<br>
+          • Nystagmus แนวตั้ง หรือเปลี่ยนทิศทาง<br>
+          <strong>Imaging:</strong> MRI/CT สมอง → ส่งต่อด่วน!
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge badge-green">Non-vestibular</span>
+        <div class="disease-name">Orthostatic Hypotension</div>
+        <div class="detail">
+          <strong>อาการ:</strong> หน้ามืด เหงื่อออก ใจสั่น ตาพร่า จะเป็นลม — เมื่อลุกยืนขึ้น<br>
+          <strong>วินิจฉัย:</strong> วัด BP ท่านอน เทียบกับยืน (รอ 3 นาที)<br>
+          SBP ลด ≥20 mmHg หรือ DBP ลด ≥10 mmHg = Orthostatic hypotension<br>
+          <strong>สาเหตุ:</strong> Dehydration, ยา (Antihypertensive), Arrhythmia<br>
+          <strong>รักษา:</strong> ลุกช้าๆ, เพิ่มน้ำ/เกลือ, ปรับยา
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">ยาที่ใช้รักษาเวียนศีรษะ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ยา</th><th>ข้อบ่งใช้</th><th>ขนาด</th><th>อาการข้างเคียง</th><th>หมายเหตุ</th></tr>
+        <tr><td><strong>Dimenhydrinate (Dramamine)</strong></td><td>Vertigo, คลื่นไส้ อาเจียน, เมารถ</td><td>25-50 mg ทุก 4-6 ชม. สูงสุด 400 mg/วัน</td><td>ง่วงนอน ปากแห้ง</td><td>✅ พยาบาลจ่ายได้</td></tr>
+        <tr><td><strong>Betahistine (Serc/Merislon)</strong></td><td>Meniere's disease, Peripheral vertigo</td><td>6-16 mg วันละ 3 ครั้ง</td><td>ปวดศีรษะ ท้องไม่สบาย Allergic</td><td>ต้องแพทย์สั่ง</td></tr>
+        <tr><td><strong>Cinnarizine (Stugeron)</strong></td><td>Labyrinthine disorder, Vertigo, Tinnitus</td><td>25 mg วันละ 3 ครั้ง</td><td>Parkinsonism</td><td>ต้องแพทย์สั่ง</td></tr>
+        <tr><td><strong>Domperidone (Motilium)</strong></td><td>คลื่นไส้ อาเจียน</td><td>10 mg วันละ 3 ครั้ง</td><td>Cardiac arrhythmia, ปากแห้ง</td><td>✅ พยาบาลจ่ายได้</td></tr>
+        <tr><td><strong>Metoclopramide (Plasil)</strong></td><td>คลื่นไส้ อาเจียน</td><td>5-10 mg วันละ 3 ครั้ง</td><td>Extrapyramidal reaction</td><td>ต้องแพทย์สั่ง</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">การตรวจสำคัญ</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>การตรวจ</th><th>วิธี</th><th>ผล positive บ่งชี้</th></tr>
+        <tr><td><strong>Dix-Hallpike test</strong></td><td>นั่งบนเตียง หันศีรษะ 45° → นอนลงเงยหน้า 20° → สังเกต Nystagmus 30 วินาที</td><td>BPPV (เกิด Vertigo + Nystagmus ภายไม่กี่วินาที)</td></tr>
+        <tr><td><strong>Romberg test</strong></td><td>ยืนตรง ชิดเท้า หลับตา → สังเกตการเสียการทรงตัว</td><td>Vestibular neuritis, Sensory ataxia</td></tr>
+        <tr><td><strong>Orthostatic BP test</strong></td><td>วัด BP ท่านอน เทียบกับยืน (รอ 3 นาที)</td><td>Orthostatic hypotension (SBP↓≥20 / DBP↓≥10 mmHg)</td></tr>
+        <tr><td><strong>Nystagmus direction</strong></td><td>ให้กลอกตาไปทิศต่างๆ สังเกตการกระตุก</td><td>แนวนอน/rotatory → Peripheral / แนวตั้ง → Central</td></tr>
+      </table>
+    </div>
+
+    <div class="red-flag">
+      🚨 <strong>ส่งต่อด่วนทันที</strong> ถ้ามีอาการใดอาการหนึ่ง:<br>
+      ช็อก · เจ็บหน้าอกรุนแรง · ปวดท้องรุนแรง · พูดไม่ชัด กลืนลำบาก ·
+      แขนขาอ่อนแรงครึ่งซีก · เห็นภาพซ้อน · เดินเซทรงตัวไม่ได้ · Nystagmus แนวตั้ง · หมดสติ
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  สรุปเพื่อการศึกษา — อ้างอิงจากเอกสารประกอบการสอน PMC 2569<br>
+  Chest Pain · Back Pain · Joint Pain · Dizziness
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
